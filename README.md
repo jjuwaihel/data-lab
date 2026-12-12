@@ -1,2 +1,2 @@
 # data-lab
-learning
+Python data pipelines into SQL Server: cleaning, validation, star schema.
