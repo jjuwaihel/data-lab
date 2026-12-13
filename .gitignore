@@ -1,1 +1,5 @@
 .venv/
+*.code-workspace
+git add .gitignore
+git commit -m "Ignore VS Code workspace file"
+git push
