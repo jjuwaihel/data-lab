@@ -1,6 +1,11 @@
 # data-lab
 Python data pipelines into SQL Server: cleaning, validation, star schema.
 
+## Star schema
+One row per invoice line, meaning one product entry on a sales invoice, as recorded in the Online Retail II transaction file.
+
+
+
 ## Data problems found (15 Dec 2026)
 
 | # | Problem | Rows | % of 1,067,371 |
