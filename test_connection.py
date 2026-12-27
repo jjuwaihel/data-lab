@@ -1,13 +1,14 @@
-import pyodbc
+from sqlalchemy import text
+from pipeline.db import get_engine
 
-conn_str = (
-    "DRIVER={ODBC Driver 18 for SQL Server};"
-    "SERVER=localhost;"
-    "DATABASE=master;"
-    "Trusted_Connection=yes;"
-    "TrustServerCertificate=yes;"
-)
 
-with pyodbc.connect(conn_str, timeout=5) as conn:
-    row = conn.cursor().execute("SELECT @@VERSION").fetchone()
-    print(row[0])
+
+def main():
+    """Print the SQL Server version to prove the connection works."""
+    with get_engine().connect() as conn:
+        version = conn.execute(text("SELECT @@VERSION")).scalar()
+    print(version)
+
+
+if __name__ == "__main__":
+    main()
